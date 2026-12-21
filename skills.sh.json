@@ -1,0 +1,45 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Start here",
+      "description": "Connect Runner to your AI app.",
+      "skills": [
+        "runner-connect-store"
+      ]
+    },
+    {
+      "title": "Research",
+      "description": "Decide what to sell.",
+      "skills": [
+        "runner-product-selection"
+      ]
+    },
+    {
+      "title": "Build",
+      "description": "Go from nothing to a store that can sell.",
+      "skills": [
+        "runner-clone-website"
+      ]
+    },
+    {
+      "title": "Grow",
+      "description": "Traffic and conversion.",
+      "skills": [
+        "runner-cro-audit",
+        "runner-ad-brief",
+        "runner-cart-emails",
+        "runner-store-seo"
+      ]
+    },
+    {
+      "title": "Operate",
+      "description": "The weekly work of running a store.",
+      "skills": [
+        "runner-store-review",
+        "runner-profit-check"
+      ]
+    }
+  ]
+}
