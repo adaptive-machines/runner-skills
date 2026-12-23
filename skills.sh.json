@@ -13,6 +13,8 @@
       "title": "Research",
       "description": "Decide what to sell.",
       "skills": [
+        "runner-niche-validation",
+        "runner-competitor-teardown",
         "runner-product-selection"
       ]
     },
@@ -20,7 +22,9 @@
       "title": "Build",
       "description": "Go from nothing to a store that can sell.",
       "skills": [
-        "runner-clone-website"
+        "runner-listing-copy",
+        "runner-clone-website",
+        "runner-add-products"
       ]
     },
     {
@@ -30,6 +34,9 @@
         "runner-cro-audit",
         "runner-ad-brief",
         "runner-cart-emails",
+        "runner-ugc-scripts",
+        "runner-review-mining",
+        "runner-geo-audit",
         "runner-store-seo"
       ]
     },
@@ -38,7 +45,9 @@
       "description": "The weekly work of running a store.",
       "skills": [
         "runner-store-review",
-        "runner-profit-check"
+        "runner-profit-check",
+        "runner-review-replies",
+        "runner-weekly-report"
       ]
     }
   ]
