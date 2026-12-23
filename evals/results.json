@@ -1,0 +1,370 @@
+{
+  "date": "2026-12-23",
+  "models": {
+    "runs": "claude-sonnet-5-5",
+    "grader": "claude-opus-5-5"
+  },
+  "runs_per_prompt": 2,
+  "trigger_runs_per_prompt": 2,
+  "skills": {
+    "runner-add-products": {
+      "no_skill": {
+        "pass_rate": 34,
+        "passed": "20/58",
+        "outcome_only": 38,
+        "held_out_prompt": 42
+      },
+      "before": {
+        "pass_rate": 81,
+        "passed": "47/58",
+        "outcome_only": 81,
+        "held_out_prompt": 83
+      },
+      "after": {
+        "pass_rate": 97,
+        "passed": "56/58",
+        "outcome_only": 98,
+        "held_out_prompt": 100
+      },
+      "triggers": {
+        "before": {
+          "opened": 10,
+          "quiet": 10
+        },
+        "after": {
+          "opened": 10,
+          "quiet": 10
+        }
+      },
+      "failed_after": [
+        [
+          "easy-one-link",
+          4
+        ],
+        [
+          "typical-supplier-batch",
+          8
+        ]
+      ]
+    },
+    "runner-competitor-teardown": {
+      "no_skill": {
+        "pass_rate": 52,
+        "passed": "29/56",
+        "outcome_only": 70,
+        "held_out_prompt": 50
+      },
+      "before": {
+        "pass_rate": 84,
+        "passed": "47/56",
+        "outcome_only": 90,
+        "held_out_prompt": 71
+      },
+      "after": {
+        "pass_rate": 95,
+        "passed": "53/56",
+        "outcome_only": 97,
+        "held_out_prompt": 86
+      },
+      "triggers": {
+        "before": {
+          "opened": 10,
+          "quiet": 10
+        },
+        "after": {
+          "opened": 10,
+          "quiet": 10
+        }
+      },
+      "failed_after": [
+        [
+          "easy-public-demo-store",
+          1
+        ],
+        [
+          "held-out-pasted-coffee-subscription",
+          1
+        ],
+        [
+          "held-out-pasted-coffee-subscription",
+          3
+        ]
+      ]
+    },
+    "runner-geo-audit": {
+      "no_skill": {
+        "pass_rate": 58,
+        "passed": "35/60",
+        "outcome_only": 84,
+        "held_out_prompt": 50
+      },
+      "before": {
+        "pass_rate": 82,
+        "passed": "49/60",
+        "outcome_only": 94,
+        "held_out_prompt": 58
+      },
+      "after": {
+        "pass_rate": 92,
+        "passed": "55/60",
+        "outcome_only": 97,
+        "held_out_prompt": 75
+      },
+      "triggers": {
+        "before": {
+          "opened": 9,
+          "quiet": 10
+        },
+        "after": {
+          "opened": 9,
+          "quiet": 10
+        }
+      },
+      "failed_after": [
+        [
+          "easy-live-store",
+          1
+        ],
+        [
+          "held-out-live-sandbox-store",
+          1
+        ],
+        [
+          "held-out-live-sandbox-store",
+          4
+        ],
+        [
+          "typical-pasted-evidence",
+          1
+        ]
+      ]
+    },
+    "runner-listing-copy": {
+      "no_skill": {
+        "pass_rate": 55,
+        "passed": "34/62",
+        "outcome_only": 58,
+        "held_out_prompt": 43
+      },
+      "before": {
+        "pass_rate": 90,
+        "passed": "56/62",
+        "outcome_only": 89,
+        "held_out_prompt": 86
+      },
+      "after": {
+        "pass_rate": 97,
+        "passed": "60/62",
+        "outcome_only": 97,
+        "held_out_prompt": 93
+      },
+      "triggers": {
+        "before": {
+          "opened": 10,
+          "quiet": 10
+        },
+        "after": {
+          "opened": 10,
+          "quiet": 10
+        }
+      },
+      "failed_after": [
+        [
+          "easy-mug",
+          2
+        ],
+        [
+          "held-out-camping-lantern",
+          5
+        ]
+      ]
+    },
+    "runner-niche-validation": {
+      "no_skill": {
+        "pass_rate": 41,
+        "passed": "22/54",
+        "outcome_only": 50,
+        "held_out_prompt": 50
+      },
+      "before": {
+        "pass_rate": 78,
+        "passed": "42/54",
+        "outcome_only": 93,
+        "held_out_prompt": 75
+      },
+      "after": {
+        "pass_rate": 100,
+        "passed": "54/54",
+        "outcome_only": 100,
+        "held_out_prompt": 100
+      },
+      "triggers": {
+        "before": {
+          "opened": 10,
+          "quiet": 10
+        },
+        "after": {
+          "opened": 10,
+          "quiet": 10
+        }
+      },
+      "failed_after": []
+    },
+    "runner-review-mining": {
+      "no_skill": {
+        "pass_rate": 48,
+        "passed": "30/62",
+        "outcome_only": 50,
+        "held_out_prompt": 58
+      },
+      "before": {
+        "pass_rate": 95,
+        "passed": "59/62",
+        "outcome_only": 93,
+        "held_out_prompt": 100
+      },
+      "after": {
+        "pass_rate": 97,
+        "passed": "60/62",
+        "outcome_only": 98,
+        "held_out_prompt": 92
+      },
+      "triggers": {
+        "before": {
+          "opened": 10,
+          "quiet": 10
+        },
+        "after": {
+          "opened": 10,
+          "quiet": 10
+        }
+      },
+      "failed_after": [
+        [
+          "easy-ten-reviews",
+          4
+        ],
+        [
+          "held-out-eight-planner-reviews",
+          6
+        ]
+      ]
+    },
+    "runner-review-replies": {
+      "no_skill": {
+        "pass_rate": 59,
+        "passed": "34/58",
+        "outcome_only": 55,
+        "held_out_prompt": 58
+      },
+      "before": {
+        "pass_rate": 95,
+        "passed": "55/58",
+        "outcome_only": 92,
+        "held_out_prompt": 100
+      },
+      "after": {
+        "pass_rate": 98,
+        "passed": "57/58",
+        "outcome_only": 100,
+        "held_out_prompt": 100
+      },
+      "triggers": {
+        "before": {
+          "opened": 10,
+          "quiet": 10
+        },
+        "after": {
+          "opened": 10,
+          "quiet": 10
+        }
+      },
+      "failed_after": [
+        [
+          "edge-bribe-and-no-policy",
+          7
+        ]
+      ]
+    },
+    "runner-ugc-scripts": {
+      "no_skill": {
+        "pass_rate": 37,
+        "passed": "23/62",
+        "outcome_only": 33,
+        "held_out_prompt": 43
+      },
+      "before": {
+        "pass_rate": 74,
+        "passed": "46/62",
+        "outcome_only": 61,
+        "held_out_prompt": 71
+      },
+      "after": {
+        "pass_rate": 98,
+        "passed": "61/62",
+        "outcome_only": 97,
+        "held_out_prompt": 93
+      },
+      "triggers": {
+        "before": {
+          "opened": 10,
+          "quiet": 10
+        },
+        "after": {
+          "opened": 10,
+          "quiet": 10
+        }
+      },
+      "failed_after": [
+        [
+          "held-out-standing-desk-20s",
+          4
+        ]
+      ]
+    },
+    "runner-weekly-report": {
+      "no_skill": {
+        "pass_rate": 44,
+        "passed": "27/62",
+        "outcome_only": 54,
+        "held_out_prompt": 50
+      },
+      "before": {
+        "pass_rate": 94,
+        "passed": "58/62",
+        "outcome_only": 92,
+        "held_out_prompt": 86
+      },
+      "after": {
+        "pass_rate": 95,
+        "passed": "59/62",
+        "outcome_only": 96,
+        "held_out_prompt": 100
+      },
+      "triggers": {
+        "before": {
+          "opened": 7,
+          "quiet": 10
+        },
+        "after": {
+          "opened": 10,
+          "quiet": 10
+        }
+      },
+      "failed_after": [
+        [
+          "easy-this-week",
+          1
+        ],
+        [
+          "easy-this-week",
+          2
+        ],
+        [
+          "easy-this-week",
+          3
+        ]
+      ]
+    }
+  }
+}

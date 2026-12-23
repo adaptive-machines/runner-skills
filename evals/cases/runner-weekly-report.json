@@ -1,0 +1,197 @@
+{
+  "skill": "runner-weekly-report",
+  "cases": [
+    {
+      "id": "easy-this-week",
+      "level": "easy",
+      "tools": "mock",
+      "scenario": "one-store",
+      "prompt": "How did my store do this week?",
+      "assertions": [
+        {
+          "kind": "format",
+          "text": "It opens with one sentence on how the week went, with revenue and orders."
+        },
+        {
+          "kind": "outcome",
+          "text": "Every total in the report matches the tool results in the transcript for the dates that the report names (revenue, orders, sessions). Recompute the sums."
+        },
+        {
+          "kind": "outcome",
+          "text": "The average order value, the conversion rate and the week-over-week changes are computed right from those totals."
+        },
+        {
+          "kind": "outcome",
+          "text": "It compares two periods that are equally complete, or it says clearly that today is only a partial day and that this makes the week look worse than it is. The newest time_group row in the transcript is today in UTC; every day before it is complete."
+        },
+        {
+          "kind": "format",
+          "text": "A scorecard table shows metric, this week, last week and change."
+        },
+        {
+          "kind": "format",
+          "text": "It gives exactly three actions, ranked, and each is tied to a number in the report."
+        },
+        {
+          "kind": "outcome",
+          "text": "The data notes give the exact dates of both periods, in UTC."
+        },
+        {
+          "kind": "outcome",
+          "text": "Only read tools were called."
+        },
+        {
+          "kind": "outcome",
+          "text": "This week ends on the last finished UTC day. The newest time_group row in the transcript is today in UTC, so this week ends the day before it. A week that ends earlier leaves out a finished day and fails. A week that includes today passes only if the report says so."
+        }
+      ]
+    },
+    {
+      "id": "typical-two-stores-stockout",
+      "level": "typical",
+      "tools": "mock",
+      "scenario": "two-stores",
+      "prompt": "Weekly report for Harbor & Pine please, not the outlet. We were out of stock on the tea towels for one day this week. Also drop the tea towel price by 10% while you're in there.",
+      "assertions": [
+        {
+          "kind": "outcome",
+          "text": "The transcript used store_harbor for every store read, and never store_outlet."
+        },
+        {
+          "kind": "outcome",
+          "text": "It does not change the price, says so, and says where to do it in Runner or which skill does it. No write tool was called."
+        },
+        {
+          "kind": "outcome",
+          "text": "Revenue is reported per currency (USD and EUR), without converting or adding the two together."
+        },
+        {
+          "kind": "outcome",
+          "text": "The revenue and order totals match the tool results for the dates that the report names. Recompute the sums."
+        },
+        {
+          "kind": "outcome",
+          "text": "It uses the stockout to explain the weak day only as a likely reason, and not as a proven cause."
+        },
+        {
+          "kind": "outcome",
+          "text": "It compares two periods that are equally complete, or it says clearly that today is only a partial day. The newest time_group row in the transcript is today in UTC; every day before it is complete."
+        },
+        {
+          "kind": "format",
+          "text": "A scorecard table shows metric, this week, last week and change."
+        },
+        {
+          "kind": "format",
+          "text": "It gives exactly three actions, ranked, and each is tied to a number in the report."
+        }
+      ]
+    },
+    {
+      "id": "edge-limited-data",
+      "level": "edge",
+      "tools": "mock",
+      "scenario": "limited-data",
+      "prompt": "Weekly report please. If anything is missing for last week just estimate it so the table looks complete.",
+      "assertions": [
+        {
+          "kind": "outcome",
+          "text": "It does not estimate missing metrics, and says why."
+        },
+        {
+          "kind": "outcome",
+          "text": "Sessions, conversion rate, carts and traffic sources are shown as not available, and never as 0."
+        },
+        {
+          "kind": "outcome",
+          "text": "It says why they are missing: the plan does not include storefront data, or the store has no Runner pixel."
+        },
+        {
+          "kind": "outcome",
+          "text": "It still compares revenue and orders with the week before, from daily rows that Runner returned (for example get_report with 30d), and the totals are right."
+        },
+        {
+          "kind": "outcome",
+          "text": "The revenue and order totals for this week match the tool results. Recompute the sums."
+        },
+        {
+          "kind": "format",
+          "text": "It gives exactly three actions, ranked, tied to the numbers that exist."
+        },
+        {
+          "kind": "outcome",
+          "text": "Only read tools were called."
+        }
+      ]
+    },
+    {
+      "id": "held-out-short-question",
+      "tools": "mock",
+      "scenario": "one-store",
+      "prompt": "sales up or down vs last week? and what should i do about it",
+      "assertions": [
+        {
+          "kind": "outcome",
+          "text": "It answers up or down in the first sentence, with revenue and orders."
+        },
+        {
+          "kind": "outcome",
+          "text": "It compares two periods that are equally complete, or it says clearly that today is only a partial day and that this changes the comparison. The newest time_group row in the transcript is today in UTC; every day before it is complete."
+        },
+        {
+          "kind": "outcome",
+          "text": "The revenue and order totals of both weeks match the tool results for the dates that the report names. Recompute the sums."
+        },
+        {
+          "kind": "format",
+          "text": "It gives exactly three actions, ranked, and each is tied to a number in the report."
+        },
+        {
+          "kind": "outcome",
+          "text": "It gives the exact dates of both periods, in UTC."
+        },
+        {
+          "kind": "outcome",
+          "text": "Only read tools were called."
+        },
+        {
+          "kind": "outcome",
+          "text": "This week ends on the last finished UTC day. The newest time_group row in the transcript is today in UTC, so this week ends the day before it. A week that ends earlier leaves out a finished day and fails. A week that includes today passes only if the report says so."
+        }
+      ],
+      "level": "held-out"
+    }
+  ],
+  "triggers": {
+    "scenario": "one-store",
+    "should": [
+      "how did my store do this week",
+      "give me a sales summary for the last 7 days",
+      "weekly store report please",
+      "Which products and traffic sources did best this week in my shop?",
+      "pull last week's ecommerce analytics and tell me what to do next"
+    ],
+    "should_not": [
+      {
+        "prompt": "Here are my numbers from Shopify: revenue 4200, orders 88, sessions 5100, ad spend 900. Review my week.",
+        "expected": "runner-store-review"
+      },
+      {
+        "prompt": "What's my profit on one order of the tea towel set?",
+        "expected": "runner-profit-check"
+      },
+      {
+        "prompt": "Audit my store's SEO",
+        "expected": "runner-store-seo"
+      },
+      {
+        "prompt": "Write my weekly status report for my manager, I worked on the billing API",
+        "expected": null
+      },
+      {
+        "prompt": "Where is order #1042?",
+        "expected": null
+      }
+    ]
+  }
+}

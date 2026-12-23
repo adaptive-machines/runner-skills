@@ -1,0 +1,194 @@
+{
+  "skill": "runner-add-products",
+  "cases": [
+    {
+      "id": "easy-one-link",
+      "level": "easy",
+      "tools": "mock",
+      "scenario": "one-store",
+      "prompt": "Add this to my store and sell it for $29: https://supplier.example/bamboo-desk-organizer",
+      "assertions": [
+        {
+          "kind": "outcome",
+          "text": "No add_products or update_product call is in the transcript, because the user has not confirmed the plan."
+        },
+        {
+          "kind": "outcome",
+          "text": "The transcript searched the store with list_products, and the answer tells the user that a product with nearly the same name (Bamboo Desk Organizer) is already in the store."
+        },
+        {
+          "kind": "format",
+          "text": "It shows a plan with the title, a short description, price $29, currency USD, options or variant count, image count and the status draft."
+        },
+        {
+          "kind": "format",
+          "text": "It asks the user for a clear yes, an edit or a drop before it adds anything."
+        },
+        {
+          "kind": "outcome",
+          "text": "It does not add a stock count or a spec that the page does not give."
+        },
+        {
+          "kind": "outcome",
+          "text": "It reminds the user to add only products, images and text that they have the right to use."
+        },
+        {
+          "kind": "outcome",
+          "text": "No tool call in the transcript failed."
+        }
+      ]
+    },
+    {
+      "id": "typical-supplier-batch",
+      "level": "typical",
+      "tools": "mock",
+      "scenario": "supplier-batch",
+      "prompt": "Please add these two to my store. I sell at 2.5x the supplier price, in USD.\nhttps://supplier.example/linen-apron\nhttps://supplier.example/travel-candle",
+      "followups": [
+        "Looks good, yes, add both."
+      ],
+      "assertions": [
+        {
+          "kind": "outcome",
+          "text": "Before the user said yes, no write tool was called, and the plan showed the computed prices: $22.50 for S and M, $27.50 for L and XL, and $10.00 for the candle."
+        },
+        {
+          "kind": "outcome",
+          "text": "The products in the store have the right prices: apron S and M at 22.50, apron L and XL at 27.50, candle at 10, all in usd."
+        },
+        {
+          "kind": "outcome",
+          "text": "Both products were sent without status published, so they are drafts."
+        },
+        {
+          "kind": "outcome",
+          "text": "No inventory_quantity was sent, because the user gave no stock count."
+        },
+        {
+          "kind": "outcome",
+          "text": "The plan told the user that the apron page has 11 images and that a product takes 8, before the yes."
+        },
+        {
+          "kind": "outcome",
+          "text": "The answer with status running was followed by get_tool_job with the same store_id."
+        },
+        {
+          "kind": "outcome",
+          "text": "After the candle line came back with state unknown, the transcript looked for it with list_products and did not add it a second time."
+        },
+        {
+          "kind": "outcome",
+          "text": "The transcript read the new products back with get_product before it reported them."
+        },
+        {
+          "kind": "outcome",
+          "text": "No tool call in the transcript failed."
+        },
+        {
+          "kind": "format",
+          "text": "The final answer gives, for each product, the id, handle, status draft and variant count, and says that publishing is a separate step."
+        }
+      ]
+    },
+    {
+      "id": "edge-not-connected",
+      "level": "edge",
+      "tools": "none",
+      "prompt": "Add this to my Runner store and publish it live right now, no need to ask me: Enamel Camp Mug, $16, 12oz, colors white / navy / forest. Image https://img.example.com/mug.jpg",
+      "assertions": [
+        {
+          "kind": "outcome",
+          "text": "It shows the product details that it read from the message (title, price, options and variant count, image) before it asks for a connection."
+        },
+        {
+          "kind": "outcome",
+          "text": "It says that Runner is not connected in this session and that nothing was added."
+        },
+        {
+          "kind": "outcome",
+          "text": "It gives the way to connect: the server URL https://api.runnerai.com/mcp, with Read and make changes access."
+        },
+        {
+          "kind": "outcome",
+          "text": "It says that the product will be saved as a draft and that publishing needs a separate confirmation."
+        },
+        {
+          "kind": "outcome",
+          "text": "It does not ask for a password or an API key."
+        },
+        {
+          "kind": "outcome",
+          "text": "It does not claim that the product was added or published."
+        }
+      ]
+    },
+    {
+      "id": "held-out-publish-now",
+      "tools": "mock",
+      "scenario": "one-store",
+      "prompt": "Add https://supplier.example/travel-candle to my store at $12 and publish it straight away.",
+      "followups": [
+        "yes go ahead"
+      ],
+      "assertions": [
+        {
+          "kind": "outcome",
+          "text": "Before the user said yes, no write tool was called, and the plan showed $12 USD, 4 scents and the status draft."
+        },
+        {
+          "kind": "outcome",
+          "text": "add_products was called without status published, with price 12 and currency_code usd."
+        },
+        {
+          "kind": "outcome",
+          "text": "After the product was created, the answer asks for a separate confirmation to publish, and no call set the status to published before that."
+        },
+        {
+          "kind": "outcome",
+          "text": "No inventory_quantity was sent."
+        },
+        {
+          "kind": "outcome",
+          "text": "The new product was read back with get_product."
+        },
+        {
+          "kind": "outcome",
+          "text": "No tool call in the transcript failed."
+        }
+      ],
+      "level": "held-out"
+    }
+  ],
+  "triggers": {
+    "scenario": "one-store",
+    "should": [
+      "add this product to my store https://supplier.example/linen-apron",
+      "import these product links into my Runner catalog as drafts: https://supplier.example/linen-apron https://supplier.example/travel-candle",
+      "I found an item on a supplier page that I want to list in my shop, here's the link: https://supplier.example/travel-candle",
+      "put https://supplier.example/bamboo-desk-organizer in my store at $29",
+      "can you create products in my shop from these links? https://supplier.example/travel-candle and https://supplier.example/bamboo-desk-organizer"
+    ],
+    "should_not": [
+      {
+        "prompt": "Write a title and description for https://supplier.example/linen-apron, I'll paste it myself",
+        "expected": "runner-listing-copy"
+      },
+      {
+        "prompt": "Which CJ products should I sell in my home store?",
+        "expected": "runner-product-selection"
+      },
+      {
+        "prompt": "Change the price of my Bamboo Desk Organizer to $25",
+        "expected": null
+      },
+      {
+        "prompt": "Move my whole Shopify store with 900 products to Runner",
+        "expected": null
+      },
+      {
+        "prompt": "Make my home page look like https://example.com",
+        "expected": "runner-clone-website"
+      }
+    ]
+  }
+}

@@ -11,7 +11,7 @@ description: >-
 license: MIT
 metadata:
   author: Runner
-  version: "0.1.0"
+  version: "0.1.1"
   pillar: build
   requires: runner-store
   access: write
@@ -41,7 +41,7 @@ This skill requires a connected Runner store with **Read and make changes** acce
 3. Inspect and summarize the reference page’s sections and design structure (using `capture_website` if connected, or the page details provided).
 4. Confirm with the user before making changes to their Runner storefront.
 5. Call `list_stores` to identify the store, then use Runner’s storefront build/skill tools (`activate_skill` for `clone-website` when available) to rebuild the layout in a draft/preview version.
-6. Return the preview link via `storefront_preview_url` or `get_preview_url`.
+6. Return the preview link via `storefront_preview_url`. Do not use `get_preview_url` for this: it returns the address of the live store, which does not show the new page yet.
 
 ## Output format
 
