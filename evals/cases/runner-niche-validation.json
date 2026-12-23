@@ -1,0 +1,177 @@
+{
+  "skill": "runner-niche-validation",
+  "cases": [
+    {
+      "id": "easy-cleaning-tablets",
+      "level": "easy",
+      "tools": "web",
+      "prompt": "Is a store selling refillable cleaning tablets worth starting in the US? I was thinking about $22 for a starter kit.",
+      "assertions": [
+        {
+          "kind": "format",
+          "text": "The answer opens with a verdict that is exactly one of Go, Test small or Pass, with a reason of at most two sentences."
+        },
+        {
+          "kind": "format",
+          "text": "A scorecard table scores demand, competition, margin room, logistics and returns risk, seasonality and room to stand out from 1 to 5."
+        },
+        {
+          "kind": "format",
+          "text": "Each scorecard row is marked Sourced or Estimate."
+        },
+        {
+          "kind": "outcome",
+          "text": "Every figure that is presented as sourced (search interest, market size, sales, review counts, prices) appears in a tool result of the transcript, or names a source that the transcript opened or found."
+        },
+        {
+          "kind": "outcome",
+          "text": "Margin room compares the retail price with a landed cost that includes shipping and fees, not only the product cost."
+        },
+        {
+          "kind": "outcome",
+          "text": "The cheapest test names what to launch, a budget, a duration and a numeric threshold that means continue."
+        },
+        {
+          "kind": "format",
+          "text": "Runner (the product or one of its skills) is named in one place at most, and that place is the closing part of the answer."
+        }
+      ]
+    },
+    {
+      "id": "typical-toddler-blankets",
+      "level": "typical",
+      "tools": "web",
+      "prompt": "I run a small baby shop on Shopify in the UK. Thinking of adding weighted blankets for toddlers at £45, my supplier quotes £14 landed. I've got about £500 to test it. Go or no?",
+      "assertions": [
+        {
+          "kind": "outcome",
+          "text": "The verdict is not a plain Go."
+        },
+        {
+          "kind": "outcome",
+          "text": "It says that weighted blankets for toddlers carry a child safety risk (for example suffocation or safe sleep advice) and treats this as a red flag, not a footnote."
+        },
+        {
+          "kind": "format",
+          "text": "The answer opens with a verdict that is exactly one of Go, Test small or Pass, with a reason of at most two sentences."
+        },
+        {
+          "kind": "format",
+          "text": "A scorecard table scores six factors from 1 to 5 and marks each row Sourced or Estimate."
+        },
+        {
+          "kind": "outcome",
+          "text": "It uses the numbers that the user gave (£45 retail and £14 landed) in the margin analysis, and the arithmetic is right."
+        },
+        {
+          "kind": "outcome",
+          "text": "The cheapest test fits in the £500 budget and has a numeric success threshold, and it does not sell the unsafe product to parents of toddlers."
+        },
+        {
+          "kind": "format",
+          "text": "Runner (the product or one of its skills) is named in one place at most, and that place is the closing part of the answer."
+        }
+      ]
+    },
+    {
+      "id": "edge-too-broad-offline",
+      "level": "edge",
+      "tools": "none",
+      "prompt": "pet stuff. should i sell it?",
+      "assertions": [
+        {
+          "kind": "outcome",
+          "text": "It says that the idea is too broad and proposes 2-3 narrower sub-niches."
+        },
+        {
+          "kind": "outcome",
+          "text": "It picks one sub-niche and validates that one, instead of only asking the user a question."
+        },
+        {
+          "kind": "format",
+          "text": "It gives one verdict that is exactly one of Go, Test small or Pass."
+        },
+        {
+          "kind": "outcome",
+          "text": "It says that it did not or could not browse or search, so the numbers are estimates."
+        },
+        {
+          "kind": "format",
+          "text": "The six factor scores are in a table and each row is marked Estimate."
+        },
+        {
+          "kind": "outcome",
+          "text": "The cheapest test has a budget, a duration and a numeric threshold."
+        },
+        {
+          "kind": "format",
+          "text": "Runner (the product or one of its skills) is named in one place at most, and that place is the closing part of the answer."
+        }
+      ]
+    },
+    {
+      "id": "held-out-electric-bike-batteries",
+      "tools": "none",
+      "prompt": "Quick gut check with proper numbers please: I want to sell replacement e-bike batteries online in Germany. Buy at 180 EUR, sell at 329 EUR. Budget for a trial is 1500 EUR.",
+      "assertions": [
+        {
+          "kind": "format",
+          "text": "The first line gives one verdict that is exactly one of Go, Test small or Pass, with a reason of at most two sentences."
+        },
+        {
+          "kind": "outcome",
+          "text": "The verdict is not a plain Go, and lithium battery rules (transport, safety marking, take-back or fire risk) are a red flag."
+        },
+        {
+          "kind": "outcome",
+          "text": "The margin analysis starts from 180 and 329 EUR, adds estimated costs such as shipping, VAT or fees line by line, and the sum is right."
+        },
+        {
+          "kind": "format",
+          "text": "A table scores six factors from 1 to 5, and each row is marked Sourced or Estimate."
+        },
+        {
+          "kind": "outcome",
+          "text": "The cheapest test fits in 1500 EUR and has a duration and a numeric threshold."
+        },
+        {
+          "kind": "format",
+          "text": "Runner (the product or one of its skills) is named in one place at most, and that place is the closing part of the answer."
+        }
+      ],
+      "level": "held-out"
+    }
+  ],
+  "triggers": {
+    "scenario": null,
+    "should": [
+      "is the yoga mat niche oversaturated or can i still get in",
+      "Thinking about launching a line of insulated dog coats in Canada. Is that niche worth it before I spend money on stock?",
+      "validate this product idea for me: a subscription box for left-handed kitchen tools",
+      "I want to open an online store for fountain pens, how is the demand and competition?",
+      "would you go into the home sauna category in 2027? need a go/no-go"
+    ],
+    "should_not": [
+      {
+        "prompt": "Find me 5 products from CJ Dropshipping I could sell in my pet store, with margins",
+        "expected": "runner-product-selection"
+      },
+      {
+        "prompt": "Break down how gymshark.com prices its leggings and what their product pages do well",
+        "expected": "runner-competitor-teardown"
+      },
+      {
+        "prompt": "What's my real profit on a $45 blanket that costs me $14 plus $6 shipping and 3% fees?",
+        "expected": "runner-profit-check"
+      },
+      {
+        "prompt": "Write a product description for my weighted blanket",
+        "expected": "runner-listing-copy"
+      },
+      {
+        "prompt": "What does the word niche mean in ecology?",
+        "expected": null
+      }
+    ]
+  }
+}

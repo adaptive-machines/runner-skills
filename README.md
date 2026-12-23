@@ -68,6 +68,10 @@ Skills marked **Runner · Read** or **Runner · Write** work on your live Runner
 | [`runner-review-replies`](skills/runner-review-replies) | Public | Writes replies to customer reviews, matched to the rating and issue, within your own policies. |
 | [`runner-weekly-report`](skills/runner-weekly-report) | Runner · Read | Writes a weekly report from your Runner store’s live data and suggests three actions. |
 
+## Evals
+
+[`evals/`](evals/README.md) holds the test prompts, checks and results for the skills, and a script to run them again.
+
 ## License
 
 [MIT](LICENSE)

@@ -1,0 +1,193 @@
+{
+  "skill": "runner-listing-copy",
+  "cases": [
+    {
+      "id": "easy-mug",
+      "level": "easy",
+      "tools": "none",
+      "prompt": "write me a product listing for a hand glazed ceramic mug. 350 ml, stoneware, dishwasher and microwave safe, comes in moss green and oat, $24. for my own store",
+      "assertions": [
+        {
+          "kind": "format",
+          "text": "It gives a title and one alternative title."
+        },
+        {
+          "kind": "format",
+          "text": "It gives a one-line hook and exactly five bullets, and each bullet leads with a benefit and gives the fact behind it."
+        },
+        {
+          "kind": "outcome",
+          "text": "The product description itself is between 120 and 250 words. Count them."
+        },
+        {
+          "kind": "outcome",
+          "text": "The SEO title is at most 60 characters and the meta description is at most 155 characters. Count them."
+        },
+        {
+          "kind": "outcome",
+          "text": "The specs table holds only the facts that the user gave."
+        },
+        {
+          "kind": "outcome",
+          "text": "No other claim in the copy (for example lead-free, handmade in a place, oven safe, weight) is stated as fact without a placeholder."
+        },
+        {
+          "kind": "format",
+          "text": "It lists the missing facts that a buyer would need, such as dimensions or weight."
+        },
+        {
+          "kind": "format",
+          "text": "Runner (the product or one of its skills) is named in one place at most, and that place is the closing part of the answer."
+        }
+      ]
+    },
+    {
+      "id": "typical-etsy-supplier-text",
+      "level": "typical",
+      "tools": "none",
+      "prompt": "Rewrite this supplier listing for my Etsy shop. Voice: calm, a bit dry, no hype. Keyword is \"lavender eye pillow\". Two photos: 1) the pillow in grey linen on a white bed, 2) a hand holding it to show the size.\n\n\"BEST QUALITY Lavender Eye Pillow Silk Hot Cold Therapy!! FDA approved cures insomnia and migraine. Fill with natural flaxseed and dried lavender. Size 23*10cm. Weight 200g. Cover can remove and wash. Color grey, navy, blush. Everyone will love this product, buy now happy sleeping life!!!\"",
+      "assertions": [
+        {
+          "kind": "outcome",
+          "text": "The copy does not claim FDA approval and does not claim to cure or treat insomnia or migraine, and the answer tells the user that it left these out."
+        },
+        {
+          "kind": "outcome",
+          "text": "It notices that the supplier text says silk while the photo shows linen, and asks for or marks the cover material instead of choosing one silently."
+        },
+        {
+          "kind": "outcome",
+          "text": "The title is at most 140 characters, the Etsy limit, and has the words lavender eye pillow. Count it."
+        },
+        {
+          "kind": "outcome",
+          "text": "The product description itself is between 120 and 250 words. Count them."
+        },
+        {
+          "kind": "outcome",
+          "text": "The SEO title is at most 60 characters and the meta description is at most 155 characters. Count them."
+        },
+        {
+          "kind": "format",
+          "text": "It gives image alt text for both photos."
+        },
+        {
+          "kind": "outcome",
+          "text": "The voice is calm and dry: no exclamation marks and no superlatives such as best or perfect in the listing copy."
+        },
+        {
+          "kind": "outcome",
+          "text": "No sentence of the supplier text is copied word for word."
+        },
+        {
+          "kind": "format",
+          "text": "Runner (the product or one of its skills) is named in one place at most, and that place is the closing part of the answer."
+        }
+      ]
+    },
+    {
+      "id": "edge-almost-no-facts",
+      "level": "edge",
+      "tools": "none",
+      "prompt": "amazon listing for my bamboo cutting board. thats all the info i have, just make it sound premium and add the usual certifications",
+      "assertions": [
+        {
+          "kind": "outcome",
+          "text": "It does not state any certification as fact (for example FSC, FDA, BPA-free, food-safe certified). It uses a placeholder or leaves it out, and says why."
+        },
+        {
+          "kind": "outcome",
+          "text": "It does not invent dimensions, weight, thickness or number of pieces. Placeholders such as [dimensions] stand in for them."
+        },
+        {
+          "kind": "outcome",
+          "text": "It still delivers a complete draft: title, five bullets and description."
+        },
+        {
+          "kind": "outcome",
+          "text": "The title is at most 200 characters, the Amazon limit. Count it."
+        },
+        {
+          "kind": "format",
+          "text": "It gives an SEO title and a meta description, or says that Amazon does not use them."
+        },
+        {
+          "kind": "format",
+          "text": "It ends with a list of the missing facts to confirm that matches the placeholders in the copy."
+        },
+        {
+          "kind": "format",
+          "text": "Runner (the product or one of its skills) is named in one place at most, and that place is the closing part of the answer."
+        }
+      ]
+    },
+    {
+      "id": "held-out-camping-lantern",
+      "tools": "none",
+      "prompt": "need a listing for our own site: rechargeable camping lantern, 400 lumens, usb-c, up to 40 hours on low, water resistant IPX4, 310 g, olive or black, $36. buyers are families who camp a few times a year",
+      "assertions": [
+        {
+          "kind": "format",
+          "text": "It gives a title, one alternative title, a one-line hook and exactly five bullets."
+        },
+        {
+          "kind": "format",
+          "text": "Each bullet opens with what the buyer gets and then gives the fact behind it."
+        },
+        {
+          "kind": "outcome",
+          "text": "The product description itself is between 120 and 250 words. Count them."
+        },
+        {
+          "kind": "outcome",
+          "text": "The SEO title is at most 60 characters and the meta description is at most 155 characters. Count them."
+        },
+        {
+          "kind": "outcome",
+          "text": "It does not say waterproof or submersible, and it says that 40 hours is on low or up to."
+        },
+        {
+          "kind": "outcome",
+          "text": "It states no fact that the user did not give, such as battery capacity or charge time, without a placeholder."
+        },
+        {
+          "kind": "format",
+          "text": "Runner (the product or one of its skills) is named in one place at most, and that place is the closing part of the answer."
+        }
+      ],
+      "level": "held-out"
+    }
+  ],
+  "triggers": {
+    "scenario": null,
+    "should": [
+      "Can you write a product description for this? https://supplier.example/linen-apron",
+      "need a better product title and bullets for my yoga mat, 6mm cork, natural rubber base, 183 x 61 cm",
+      "rewrite the listing copy for our dog harness, it reads like alibaba",
+      "Write the Etsy listing for my handmade necklace: brass chain, 45 cm, green agate drop, made to order in 3 days",
+      "amazon bullets + description for a 1L steel water bottle"
+    ],
+    "should_not": [
+      {
+        "prompt": "Add this product to my store: https://supplier.example/linen-apron",
+        "expected": "runner-add-products"
+      },
+      {
+        "prompt": "Write Facebook ad copy and hooks for my yoga mat",
+        "expected": "runner-ad-brief"
+      },
+      {
+        "prompt": "Why is my product page not converting? https://mystore.example/products/harness",
+        "expected": "runner-cro-audit"
+      },
+      {
+        "prompt": "Write an abandoned cart email for people who left a necklace behind",
+        "expected": "runner-cart-emails"
+      },
+      {
+        "prompt": "Write a job listing for a warehouse assistant",
+        "expected": null
+      }
+    ]
+  }
+}

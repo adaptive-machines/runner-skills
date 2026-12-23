@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Improve the 9 skills added in v0.2.0 after testing them with real merchant prompts. See [`evals/`](evals/README.md) for the prompts, checks and results.
+- `runner-weekly-report` now compares orders and revenue with the week before on every plan.
+- `runner-add-products` always saves a draft first, and states the limits on images, options and variants.
+- `runner-clone-website` returns the preview link and no longer the address of the live store.
+
 ## v0.2.0 (2026-12-22)
 
 Completes the 18-skill Pilot with 9 more skills:

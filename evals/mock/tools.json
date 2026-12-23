@@ -1,0 +1,1452 @@
+[
+ {
+  "name": "list_stores",
+  "description": "List the stores in every Runner workspace of the API key's account, or only in the workspace that X-Organization-Id names: each store's store_id, name, storefront URL, whether it is published, and its workspace_id, workspace_name and account_email. Call this first, then pass a store_id to every store tool. When next_cursor is not null, pass it as cursor to get the next page.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "cursor": {
+     "description": "The next_cursor from an earlier list_stores call.",
+     "minLength": 1,
+     "type": "string"
+    }
+   },
+   "type": "object"
+  }
+ },
+ {
+  "name": "get_tool_job",
+  "description": "Get the result of a long Runner tool call. A tool that can run longer than one call, such as create_project, answers with status \"running\" and a job_id when it is not done yet. Call this tool with that job_id and the same store_id, or with no store_id when the call had none. It waits up to 20 seconds for the result, so call it again while the status stays \"running\". When the job is done, it returns the answer of the tool call. A job is kept for 1 hour after it starts. For a call that took no store_id, send the same X-Organization-Id header as that call.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "job_id": {
+     "description": "The job_id that a long tool call returned.",
+     "minLength": 1,
+     "type": "string"
+    },
+    "store_id": {
+     "description": "The store_id of that tool call. Leave it out for a call that took no store_id, such as create_project.",
+     "minLength": 1,
+     "type": "string"
+    }
+   },
+   "required": [
+    "job_id"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "name": "get_store_settings",
+  "description": "Read the store profile — display name, draft state, contact email, and business address. Use this as the authoritative current state before update_store_settings.",
+  "inputSchema": {
+   "properties": {
+    "store_id": {
+     "description": "A store_id from list_stores.",
+     "minLength": 1,
+     "type": "string"
+    }
+   },
+   "required": [
+    "store_id"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "name": "list_products",
+  "description": "List products with catalog summaries and per-variant basePriceCoverage for marketCurrencies. Search with q: one plain phrase matched inside titles, handles and descriptions, with no OR or AND, so search a short name per product, or pass a list of phrases to find several at once. title and handle must be the full exact value. Every filter you set must match (they combine with AND). Supports exact IDs, status filters, and pagination. When a filtered search finds nothing, emptySearchHint says how to search again; never say a product is missing before a wider search. A market currency does not change product prices. Coverage checks base currency presence only; storefront availability is not verified. Null variants means price coverage could not be read; use get_product before claiming completion. A product with more than 50 variants lists only its first 50 plus variantSummary, whose counts cover every variant; read the others with get_product.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "handle": {
+     "anyOf": [
+      {
+       "minLength": 1,
+       "type": "string"
+      },
+      {
+       "items": {
+        "minLength": 1,
+        "type": "string"
+       },
+       "minItems": 1,
+       "type": "array"
+      }
+     ],
+     "description": "Optional full product handle or handles to match."
+    },
+    "id": {
+     "anyOf": [
+      {
+       "minLength": 1,
+       "type": "string"
+      },
+      {
+       "items": {
+        "minLength": 1,
+        "type": "string"
+       },
+       "minItems": 1,
+       "type": "array"
+      }
+     ],
+     "description": "Optional product ID or IDs to fetch."
+    },
+    "limit": {
+     "description": "Maximum number of products to return.",
+     "maximum": 100,
+     "minimum": 1,
+     "type": "integer"
+    },
+    "offset": {
+     "description": "Number of products to skip for pagination.",
+     "maximum": 9007199254740991,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "q": {
+     "anyOf": [
+      {
+       "minLength": 1,
+       "type": "string"
+      },
+      {
+       "items": {
+        "minLength": 1,
+        "type": "string"
+       },
+       "maxItems": 10,
+       "minItems": 1,
+       "type": "array"
+      }
+     ],
+     "description": "One plain phrase, matched as a case-insensitive substring of product titles, handles and descriptions, such as \"Cedar Mint\". It has no operators: OR and AND are not supported. To find several products, pass a list with one short name per product, such as [\"Cedar Mint\", \"Lavender Oat\"]; each phrase is searched on its own and the matches are merged, newest first, and limit and offset page through the merged list. When q is set, title is ignored."
+    },
+    "status": {
+     "anyOf": [
+      {
+       "enum": [
+        "draft",
+        "proposed",
+        "published",
+        "rejected"
+       ],
+       "type": "string"
+      },
+      {
+       "items": {
+        "enum": [
+         "draft",
+         "proposed",
+         "published",
+         "rejected"
+        ],
+        "type": "string"
+       },
+       "minItems": 1,
+       "type": "array"
+      }
+     ],
+     "description": "Optional product status or statuses to include."
+    },
+    "store_id": {
+     "description": "A store_id from list_stores.",
+     "minLength": 1,
+     "type": "string"
+    },
+    "title": {
+     "anyOf": [
+      {
+       "minLength": 1,
+       "type": "string"
+      },
+      {
+       "items": {
+        "minLength": 1,
+        "type": "string"
+       },
+       "minItems": 1,
+       "type": "array"
+      }
+     ],
+     "description": "Optional full exact product title or titles, character for character, such as \"Cedar Mint Soap Bar\". A part of a title matches nothing; search a short name with q instead. Ignored when q is set."
+    }
+   },
+   "required": [
+    "store_id"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "name": "get_product",
+  "description": "Get a single product by ID, including images, variants, base prices, and basePriceCoverage for marketCurrencies. A market currency does not change product prices: missing coverage requires a price update. Coverage checks currency presence only; storefront availability is not verified. A product with more than 50 variants returns at most 50 variants plus variantSummary (total, price ranges and missing base prices across all variants); read other variants with variantOptions or variantOffset. It also gives the subtitle, the shipping weight in grams, the collection (collectionId and title) and the tags.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "description": "The ID of the product to retrieve.",
+     "minLength": 1,
+     "type": "string"
+    },
+    "store_id": {
+     "description": "A store_id from list_stores.",
+     "minLength": 1,
+     "type": "string"
+    },
+    "variantOffset": {
+     "description": "For a product with more than 50 variants: skip this many matching variants, to read the next 50.",
+     "maximum": 9007199254740991,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "variantOptions": {
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "For a product with many variants: only return variants with these option values, such as {\"Size\": \"1200\", \"Frame\": \"Gold\"}. Option names and values are matched without regard to case.",
+     "propertyNames": {
+      "type": "string"
+     },
+     "type": "object"
+    }
+   },
+   "required": [
+    "id",
+    "store_id"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "name": "add_products",
+  "description": "Creates up to 25 products in the store in one call, one after the other, with the same store-admin flow as add_product. Each product has a title, and as options a handle, a description, a category, a status, images and a thumbnail. options is a matrix of option values, such as { \"Size\": [\"S\", \"M\", \"L\", \"XL\"] }: the store makes one variant for each combination of values, each at price in currency_code, with inventory_quantity when it is given. A product without options gets one \"Default\" variant at price. A product has at most 50 variants. A product that needs a different price for some variants gives variants as add_product takes them; then price, currency_code and inventory_quantity are not used. defaults holds the fields that the products share, and a field of a product replaces the same field of defaults. The answer has one line for each product, in the order of products: id, handle, title, status and variant_count, or the error of a product that failed. A failed product does not stop the others. A failed line with state not_created changed nothing: fix it and call add_products again with only those products. A failed line with state unknown may be in the store: look for it with list_products before you add it again, or it can be created twice. verbose true adds the full product to each line. A booking product needs add_product.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "defaults": {
+     "additionalProperties": false,
+     "description": "The fields that all products share. A field of a product replaces the same field here.",
+     "properties": {
+      "category": {
+       "description": "The product category name.",
+       "minLength": 1,
+       "type": "string"
+      },
+      "currency_code": {
+       "description": "The currency of price, such as \"usd\".",
+       "minLength": 1,
+       "type": "string"
+      },
+      "description": {
+       "description": "A concise product description.",
+       "minLength": 1,
+       "type": "string"
+      },
+      "images": {
+       "description": "The product image URLs.",
+       "items": {
+        "anyOf": [
+         {
+          "minLength": 1,
+          "type": "string"
+         },
+         {
+          "additionalProperties": false,
+          "properties": {
+           "url": {
+            "minLength": 1,
+            "type": "string"
+           }
+          },
+          "required": [
+           "url"
+          ],
+          "type": "object"
+         }
+        ]
+       },
+       "maxItems": 8,
+       "type": "array"
+      },
+      "inventory_quantity": {
+       "description": "Units in stock for each variant that options makes. Set it only when the merchant gave a stock count; without it the variants sell without stock tracking.",
+       "maximum": 9007199254740991,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "options": {
+       "additionalProperties": {
+        "items": {
+         "minLength": 1,
+         "type": "string"
+        },
+        "maxItems": 20,
+        "minItems": 1,
+        "type": "array"
+       },
+       "description": "The option values, by option name, such as { \"Size\": [\"S\", \"M\", \"L\"], \"Color\": [\"Sand\", \"Ink\"] }. The store makes one variant for each combination.",
+       "propertyNames": {
+        "minLength": 1,
+        "type": "string"
+       },
+       "type": "object"
+      },
+      "price": {
+       "description": "The price of each variant that options makes, in the units of currency_code, such as 48 for $48.",
+       "minimum": 0,
+       "type": "number"
+      },
+      "status": {
+       "description": "published makes the product live now. The default is draft.",
+       "enum": [
+        "draft",
+        "published"
+       ],
+       "type": "string"
+      },
+      "thumbnail": {
+       "description": "The thumbnail URL. The default is the first image.",
+       "minLength": 1,
+       "type": "string"
+      },
+      "variants": {
+       "description": "The variants as add_product takes them, when the variants do not all have the same price.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "inventory_quantity": {
+          "description": "Units in stock for the variant. Set it only when the merchant gave a stock count; 0 marks the variant sold out. Omit it otherwise, and the variant sells without stock tracking.",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+         },
+         "manage_inventory": {
+          "description": "Whether to track stock for this variant. Defaults to true with inventory_quantity and false without it.",
+          "type": "boolean"
+         },
+         "options": {
+          "description": "The option values that identify this variant, one entry per product option, for example [{ \"name\": \"Size\", \"value\": \"Small\" }]. Omit for a simple single-variant product.",
+          "items": {
+           "additionalProperties": false,
+           "properties": {
+            "name": {
+             "description": "An option title declared in the product options, for example \"Size\".",
+             "minLength": 1,
+             "type": "string"
+            },
+            "value": {
+             "description": "The value this variant takes for that option, for example \"Small\".",
+             "minLength": 1,
+             "type": "string"
+            }
+           },
+           "required": [
+            "name",
+            "value"
+           ],
+           "type": "object"
+          },
+          "maxItems": 5,
+          "type": "array"
+         },
+         "prices": {
+          "description": "The variant prices.",
+          "items": {
+           "additionalProperties": false,
+           "properties": {
+            "amount": {
+             "description": "The price amount using the store currency units.",
+             "type": "number"
+            },
+            "currency_code": {
+             "description": "The currency code (for example, \"usd\" or \"eur\").",
+             "minLength": 1,
+             "type": "string"
+            }
+           },
+           "required": [
+            "amount",
+            "currency_code"
+           ],
+           "type": "object"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "type": "array"
+         },
+         "sku": {
+          "description": "Optional SKU for the variant.",
+          "minLength": 1,
+          "type": "string"
+         },
+         "tempId": {
+          "description": "Optional temporary variant ID used to match later updates.",
+          "minLength": 1,
+          "type": "string"
+         },
+         "title": {
+          "description": "The variant title.",
+          "minLength": 1,
+          "type": "string"
+         }
+        },
+        "required": [
+         "prices",
+         "title"
+        ],
+        "type": "object"
+       },
+       "maxItems": 50,
+       "minItems": 1,
+       "type": "array"
+      }
+     },
+     "type": "object"
+    },
+    "products": {
+     "description": "The products to create, at most 25.",
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "category": {
+        "description": "The product category name.",
+        "minLength": 1,
+        "type": "string"
+       },
+       "currency_code": {
+        "description": "The currency of price, such as \"usd\".",
+        "minLength": 1,
+        "type": "string"
+       },
+       "description": {
+        "description": "A concise product description.",
+        "minLength": 1,
+        "type": "string"
+       },
+       "handle": {
+        "description": "The URL handle, such as \"linen-shirt\". Runner makes one from the title when it is omitted.",
+        "minLength": 1,
+        "type": "string"
+       },
+       "images": {
+        "description": "The product image URLs.",
+        "items": {
+         "anyOf": [
+          {
+           "minLength": 1,
+           "type": "string"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "url": {
+             "minLength": 1,
+             "type": "string"
+            }
+           },
+           "required": [
+            "url"
+           ],
+           "type": "object"
+          }
+         ]
+        },
+        "maxItems": 8,
+        "type": "array"
+       },
+       "inventory_quantity": {
+        "description": "Units in stock for each variant that options makes. Set it only when the merchant gave a stock count; without it the variants sell without stock tracking.",
+        "maximum": 9007199254740991,
+        "minimum": 0,
+        "type": "integer"
+       },
+       "options": {
+        "additionalProperties": {
+         "items": {
+          "minLength": 1,
+          "type": "string"
+         },
+         "maxItems": 20,
+         "minItems": 1,
+         "type": "array"
+        },
+        "description": "The option values, by option name, such as { \"Size\": [\"S\", \"M\", \"L\"], \"Color\": [\"Sand\", \"Ink\"] }. The store makes one variant for each combination.",
+        "propertyNames": {
+         "minLength": 1,
+         "type": "string"
+        },
+        "type": "object"
+       },
+       "price": {
+        "description": "The price of each variant that options makes, in the units of currency_code, such as 48 for $48.",
+        "minimum": 0,
+        "type": "number"
+       },
+       "status": {
+        "description": "published makes the product live now. The default is draft.",
+        "enum": [
+         "draft",
+         "published"
+        ],
+        "type": "string"
+       },
+       "thumbnail": {
+        "description": "The thumbnail URL. The default is the first image.",
+        "minLength": 1,
+        "type": "string"
+       },
+       "title": {
+        "description": "The title of the product.",
+        "minLength": 1,
+        "type": "string"
+       },
+       "variants": {
+        "description": "The variants as add_product takes them, when the variants do not all have the same price.",
+        "items": {
+         "additionalProperties": false,
+         "properties": {
+          "inventory_quantity": {
+           "description": "Units in stock for the variant. Set it only when the merchant gave a stock count; 0 marks the variant sold out. Omit it otherwise, and the variant sells without stock tracking.",
+           "maximum": 9007199254740991,
+           "minimum": 0,
+           "type": "integer"
+          },
+          "manage_inventory": {
+           "description": "Whether to track stock for this variant. Defaults to true with inventory_quantity and false without it.",
+           "type": "boolean"
+          },
+          "options": {
+           "description": "The option values that identify this variant, one entry per product option, for example [{ \"name\": \"Size\", \"value\": \"Small\" }]. Omit for a simple single-variant product.",
+           "items": {
+            "additionalProperties": false,
+            "properties": {
+             "name": {
+              "description": "An option title declared in the product options, for example \"Size\".",
+              "minLength": 1,
+              "type": "string"
+             },
+             "value": {
+              "description": "The value this variant takes for that option, for example \"Small\".",
+              "minLength": 1,
+              "type": "string"
+             }
+            },
+            "required": [
+             "name",
+             "value"
+            ],
+            "type": "object"
+           },
+           "maxItems": 5,
+           "type": "array"
+          },
+          "prices": {
+           "description": "The variant prices.",
+           "items": {
+            "additionalProperties": false,
+            "properties": {
+             "amount": {
+              "description": "The price amount using the store currency units.",
+              "type": "number"
+             },
+             "currency_code": {
+              "description": "The currency code (for example, \"usd\" or \"eur\").",
+              "minLength": 1,
+              "type": "string"
+             }
+            },
+            "required": [
+             "amount",
+             "currency_code"
+            ],
+            "type": "object"
+           },
+           "maxItems": 5,
+           "minItems": 1,
+           "type": "array"
+          },
+          "sku": {
+           "description": "Optional SKU for the variant.",
+           "minLength": 1,
+           "type": "string"
+          },
+          "tempId": {
+           "description": "Optional temporary variant ID used to match later updates.",
+           "minLength": 1,
+           "type": "string"
+          },
+          "title": {
+           "description": "The variant title.",
+           "minLength": 1,
+           "type": "string"
+          }
+         },
+         "required": [
+          "prices",
+          "title"
+         ],
+         "type": "object"
+        },
+        "maxItems": 50,
+        "minItems": 1,
+        "type": "array"
+       }
+      },
+      "required": [
+       "title"
+      ],
+      "type": "object"
+     },
+     "maxItems": 25,
+     "minItems": 1,
+     "type": "array"
+    },
+    "store_id": {
+     "description": "A store_id from list_stores.",
+     "minLength": 1,
+     "type": "string"
+    },
+    "verbose": {
+     "description": "true adds the full product to each line of the answer.",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "products",
+    "store_id"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "name": "update_product",
+  "description": "Update an existing product via the store-admin flow. This is a patch: provide the product ID and only the fields that should change, such as title, description, category, images, variants, or booking settings; omit everything else, including booking_* fields on products that are not bookable. Use price_updates to add or update base prices in any active market currency (e.g., adding CAD while keeping USD, including on dropshipping products); it preserves other currencies, does no FX conversion, and when paired with variants overrides matching entries' listed currencies while ignoring echoed prices on other existing variants. Inspect verification before claiming images or prices changed; unavailable or mismatch requires get_product before retrying a write. When passing variants, the list REPLACES the product's variant set: fetch current variant ids with get_product first and include every variant you want to keep, each with its id — an entry without id creates a new variant. Existing variants may omit prices and inventory_quantity to leave them unchanged. It never publishes a print-on-demand draft: publish_pod_product does, and a status of published on one is refused, changes nothing, and names the publish_pod_product call to make instead. Also sets the subtitle, the shipping weight in grams, the collection (collection_id from list_collections) and the tags (by name; the list replaces the current tags). The answer and get_product show the saved subtitle, weight, collection and tags. customRequest sets the product's Custom request section: the questions a buyer answers when buying it, each short_text (maxLength optional), long_text or file_upload, with a label, answerRequired and optional help. Turning it on with no question is refused, and so is turning it on for a product a supplier ships (dropshipping or print on demand). The answer and get_product show the saved customRequest. The buyer's answers and files are on the order.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "category": {
+     "description": "Updated category name. Use an empty string to clear the category.",
+     "type": "string"
+    },
+    "clear": {
+     "anyOf": [
+      {
+       "items": {
+        "enum": [
+         "thumbnail"
+        ],
+        "type": "string"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Fields to remove. Use it only when the merchant asks to remove the product thumbnail."
+    },
+    "collection_id": {
+     "anyOf": [
+      {
+       "minLength": 1,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "The collection of the product, a collectionId from list_collections. Null takes it out of its collection."
+    },
+    "customRequest": {
+     "additionalProperties": false,
+     "description": "The product's whole Custom request section; it replaces the current one. Pass every question that stays with its id from get_product's customRequest. A new question needs a new id: crq_ then letters, digits, _ or -, such as crq_name.",
+     "properties": {
+      "enabled": {
+       "description": "True shows the questions to buyers; false hides them and keeps them.",
+       "type": "boolean"
+      },
+      "questions": {
+       "items": {
+        "oneOf": [
+         {
+          "additionalProperties": false,
+          "properties": {
+           "answerRequired": {
+            "description": "True when the buyer must answer the question.",
+            "type": "boolean"
+           },
+           "help": {
+            "anyOf": [
+             {
+              "maxLength": 300,
+              "type": "string"
+             },
+             {
+              "type": "null"
+             }
+            ],
+            "default": null
+           },
+           "id": {
+            "pattern": "^crq_[A-Za-z0-9_-]{1,64}$",
+            "type": "string"
+           },
+           "label": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+           },
+           "maxLength": {
+            "anyOf": [
+             {
+              "maximum": 500,
+              "minimum": 1,
+              "type": "integer"
+             },
+             {
+              "type": "null"
+             }
+            ],
+            "default": null
+           },
+           "type": {
+            "const": "short_text",
+            "type": "string"
+           }
+          },
+          "required": [
+           "answerRequired",
+           "id",
+           "label",
+           "type"
+          ],
+          "type": "object"
+         },
+         {
+          "additionalProperties": false,
+          "properties": {
+           "answerRequired": {
+            "description": "True when the buyer must answer the question.",
+            "type": "boolean"
+           },
+           "help": {
+            "anyOf": [
+             {
+              "maxLength": 300,
+              "type": "string"
+             },
+             {
+              "type": "null"
+             }
+            ],
+            "default": null
+           },
+           "id": {
+            "pattern": "^crq_[A-Za-z0-9_-]{1,64}$",
+            "type": "string"
+           },
+           "label": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+           },
+           "type": {
+            "const": "long_text",
+            "type": "string"
+           }
+          },
+          "required": [
+           "answerRequired",
+           "id",
+           "label",
+           "type"
+          ],
+          "type": "object"
+         },
+         {
+          "additionalProperties": false,
+          "properties": {
+           "answerRequired": {
+            "description": "True when the buyer must answer the question.",
+            "type": "boolean"
+           },
+           "help": {
+            "anyOf": [
+             {
+              "maxLength": 300,
+              "type": "string"
+             },
+             {
+              "type": "null"
+             }
+            ],
+            "default": null
+           },
+           "id": {
+            "pattern": "^crq_[A-Za-z0-9_-]{1,64}$",
+            "type": "string"
+           },
+           "label": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+           },
+           "type": {
+            "const": "file_upload",
+            "type": "string"
+           }
+          },
+          "required": [
+           "answerRequired",
+           "id",
+           "label",
+           "type"
+          ],
+          "type": "object"
+         }
+        ]
+       },
+       "maxItems": 10,
+       "type": "array"
+      }
+     },
+     "required": [
+      "enabled",
+      "questions"
+     ],
+     "type": "object"
+    },
+    "description": {
+     "description": "The updated product description.",
+     "type": "string"
+    },
+    "handle": {
+     "description": "Optional updated URL-safe handle (slug). Use only lowercase letters, numbers, and hyphens (for example \"classic-cotton-tee\"). No spaces, uppercase, or special characters.",
+     "minLength": 1,
+     "type": "string"
+    },
+    "id": {
+     "description": "The ID of the product to update.",
+     "minLength": 1,
+     "type": "string"
+    },
+    "images": {
+     "description": "Updated product image URLs. Provide an empty array to clear all images.",
+     "items": {
+      "anyOf": [
+       {
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "additionalProperties": false,
+        "properties": {
+         "url": {
+          "minLength": 1,
+          "type": "string"
+         }
+        },
+        "required": [
+         "url"
+        ],
+        "type": "object"
+       }
+      ]
+     },
+     "type": "array"
+    },
+    "metadata": {
+     "additionalProperties": false,
+     "description": "Optional SEO metadata for the product detail page.",
+     "properties": {
+      "metaDescription": {
+       "description": "Search engine description for the product page (recommended 160 characters or fewer).",
+       "minLength": 1,
+       "type": "string"
+      },
+      "pageTitle": {
+       "description": "Search engine title for the product page (recommended 60 characters or fewer).",
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "type": "object"
+    },
+    "options": {
+     "description": "Updated option definitions for the product. Omit when options are unchanged; an empty array is treated as no change.",
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "description": "Existing option ID when updating an option.",
+        "minLength": 1,
+        "type": "string"
+       },
+       "title": {
+        "description": "The option title, for example \"Color\" or \"Size\".",
+        "minLength": 1,
+        "type": "string"
+       },
+       "values": {
+        "description": "The allowed option values.",
+        "items": {
+         "minLength": 1,
+         "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+       }
+      },
+      "required": [
+       "title",
+       "values"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    },
+    "price_updates": {
+     "description": "Add or update base prices of existing variant IDs in any active market currency (for example adding CAD prices while keeping existing USD prices, including on dropshipping products), preserving other variants, inventory, options and unmentioned currencies. Amounts are explicit major currency units; this does not calculate exchange rates. May be sent alone for a price-only edit, or together with variants — then each priced variant must appear in variants[] with its id and these prices override that entry for the listed currencies.",
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "prices": {
+        "items": {
+         "additionalProperties": false,
+         "properties": {
+          "amount": {
+           "minimum": 0,
+           "type": "number"
+          },
+          "currency_code": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "amount",
+          "currency_code"
+         ],
+         "type": "object"
+        },
+        "minItems": 1,
+        "type": "array"
+       }
+      },
+      "required": [
+       "id",
+       "prices"
+      ],
+      "type": "object"
+     },
+     "minItems": 1,
+     "type": "array"
+    },
+    "replace_variants": {
+     "description": "True deletes the variants that variants[] leaves out. False, the default, refuses with VARIANT_SET_INCOMPLETE when variants[] leaves out a variant, so no variant is deleted by accident.",
+     "type": "boolean"
+    },
+    "status": {
+     "description": "Use published to make the product live.",
+     "enum": [
+      "draft",
+      "published"
+     ],
+     "type": "string"
+    },
+    "store_id": {
+     "description": "A store_id from list_stores.",
+     "minLength": 1,
+     "type": "string"
+    },
+    "subtitle": {
+     "description": "A short line shown under the product title.",
+     "maxLength": 255,
+     "type": "string"
+    },
+    "tags": {
+     "description": "The full tag list of the product, by tag name, for example [\"summer\", \"mugs\"]. It replaces the current tags; a tag that does not exist yet is created. An empty list removes every tag.",
+     "items": {
+      "maxLength": 100,
+      "minLength": 1,
+      "type": "string"
+     },
+     "maxItems": 50,
+     "type": "array"
+    },
+    "thumbnail": {
+     "anyOf": [
+      {
+       "minLength": 1,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "New thumbnail URL. Null or missing keeps the current one."
+    },
+    "title": {
+     "description": "The updated product title.",
+     "minLength": 1,
+     "type": "string"
+    },
+    "variants": {
+     "description": "The product's full variant list. IMPORTANT: this REPLACES the existing variant set — include every variant you want to keep, passing each existing variant's id. Omit id only for genuinely new variants. Existing variants may omit prices and inventory_quantity to leave them unchanged. Omit this field (or pass an empty array) when variants are unchanged.",
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "description": "Existing variant ID (variant_...). REQUIRED to update a variant in place — an entry without id creates a NEW variant. Get current variant IDs from get_product.",
+        "minLength": 1,
+        "type": "string"
+       },
+       "inventory_quantity": {
+        "description": "Inventory quantity for this variant. Required for a new variant; omit it on an existing variant to leave stock unchanged.",
+        "maximum": 9007199254740991,
+        "minimum": 0,
+        "type": "integer"
+       },
+       "manage_inventory": {
+        "description": "Whether inventory should be managed for this variant.",
+        "type": "boolean"
+       },
+       "options": {
+        "description": "The option values that identify this variant, one entry per product option, for example [{ \"name\": \"Size\", \"value\": \"Small\" }]. Omit for a simple single-variant product.",
+        "items": {
+         "additionalProperties": false,
+         "properties": {
+          "name": {
+           "description": "An option title declared in the product options, for example \"Size\".",
+           "minLength": 1,
+           "type": "string"
+          },
+          "value": {
+           "description": "The value this variant takes for that option, for example \"Small\".",
+           "minLength": 1,
+           "type": "string"
+          }
+         },
+         "required": [
+          "name",
+          "value"
+         ],
+         "type": "object"
+        },
+        "type": "array"
+       },
+       "prices": {
+        "description": "The variant prices. Required for a new variant. For an existing variant (id set) omit it to keep the current prices unchanged; when given, listed currencies are replaced and other currencies are preserved.",
+        "items": {
+         "additionalProperties": false,
+         "properties": {
+          "amount": {
+           "description": "The price amount using the store currency units.",
+           "type": "number"
+          },
+          "currency_code": {
+           "description": "The currency code (for example, \"usd\" or \"eur\").",
+           "minLength": 1,
+           "type": "string"
+          }
+         },
+         "required": [
+          "amount",
+          "currency_code"
+         ],
+         "type": "object"
+        },
+        "minItems": 1,
+        "type": "array"
+       },
+       "sku": {
+        "description": "Optional SKU for the variant.",
+        "minLength": 1,
+        "type": "string"
+       },
+       "tempId": {
+        "description": "Temporary variant ID for new variants.",
+        "minLength": 1,
+        "type": "string"
+       },
+       "title": {
+        "description": "The variant title.",
+        "minLength": 1,
+        "type": "string"
+       }
+      },
+      "required": [
+       "title"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    },
+    "weight": {
+     "description": "The shipping weight of the product, in grams.",
+     "minimum": 0,
+     "type": "number"
+    }
+   },
+   "required": [
+    "id",
+    "store_id"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "name": "read_web",
+  "description": "Read public web pages as markdown with optional raw HTML. Set fastMode=true when the initial HTML contains the content you need; use false when content requires JavaScript rendering. Use capture_website when you need screenshots or visual layout analysis.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "fastMode": {
+     "description": "Set true to retrieve content from the initial HTML without executing JavaScript. This is faster but may omit dynamically loaded content. Set false when JavaScript rendering is needed. Defaults to false.",
+     "type": "boolean"
+    },
+    "includeRawHtml": {
+     "default": false,
+     "description": "Whether to also return the raw HTML of the page. Useful for extracting fonts, CSS, and layout structure that markdown format loses.",
+     "type": "boolean"
+    },
+    "store_id": {
+     "description": "A store_id from list_stores.",
+     "minLength": 1,
+     "type": "string"
+    },
+    "url": {
+     "description": "The URL of the website to read.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "store_id",
+    "url"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "name": "get_report",
+  "description": "Read one analytics report of the store: order count (orders), revenue (gmv), sessions, checkouts, carts, conversion rate, top products (top_spus), or sales and traffic by source. Choose the report in pipe and a time range of 24h (today), 7d or 30d in whole UTC days; leave the range out for all time. Use it for recent sales, how many orders came in, and trends. It returns totals, not single orders; to read one order, use find_orders.",
+  "inputSchema": {
+   "properties": {
+    "pipe": {
+     "description": "Which aggregate pipe to run.",
+     "enum": [
+      "cart_creation",
+      "checkout",
+      "conversion_rate_agg",
+      "gmv",
+      "orders",
+      "sales_source",
+      "session_source",
+      "sessions",
+      "top_spus"
+     ],
+     "type": "string"
+    },
+    "store_id": {
+     "description": "A store_id from list_stores.",
+     "minLength": 1,
+     "type": "string"
+    },
+    "time_range": {
+     "description": "Lookback window in whole UTC days with today included: 24h is today, 7d the last 7 days. Omit it for all-time totals.",
+     "enum": [
+      "24h",
+      "7d",
+      "30d"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "pipe",
+    "store_id"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "name": "get_analytics_view",
+  "description": "Read one view of the analytics of the store for a period, with the rows that the Analytics page and its Playground get for it. view chooses the view; each row is a total, such as the sessions of one page or the orders of one day, and never one shopper. Send days, or date_from and date_to. filters narrow the counts as the Filter menu of Analytics does. Some inputs are only for one view, such as time_zone for buying-hours; Runner refuses them for the other views. Columns that end in _usd are in US dollars. For a store whose Shopify store is connected, commerce-trend without filters or limit gives the Shopify orders when the period ends in the last 60 days, as the Revenue page does. order-attribution, product-sales, product-trend and top-product-per-day give revenue in US dollars. stale is true when the analytics service was busy and Runner gives the rows that it saved last. Only a workspace whose plan has storefront data can read it. For the notes and events on the charts, use list_analytics_timeline. For products, collections and variants with their conversion, use get_product_analytics. A long list comes in parts: pass next_cursor as cursor for the next part. next_cursor is null after the last part. A row larger than one answer comes as JSON text: row_part holds one piece of it, and done is true on its last piece. Join the json of its pieces in order and parse the result as the next row of rows.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "attribution_event": {
+     "description": "For view attribution only: the event name that counts as a conversion, such as purchase or lead. Leave it out to count orders, leads and form submissions.",
+     "maxLength": 100,
+     "minLength": 1,
+     "type": "string"
+    },
+    "attribution_group": {
+     "description": "For views attribution and order-attribution only: group the rows by source, channel or campaign. Leave it out for source on attribution, and for channel on order-attribution.",
+     "enum": [
+      "source",
+      "channel",
+      "campaign"
+     ],
+     "type": "string"
+    },
+    "attribution_model": {
+     "description": "For view attribution only: give a conversion to the first or the last visit source. Leave it out for last.",
+     "enum": [
+      "first",
+      "last"
+     ],
+     "type": "string"
+    },
+    "cursor": {
+     "description": "The next_cursor of an earlier get_analytics_view call with the same input. Leave it out for the first part.",
+     "maxLength": 256,
+     "minLength": 1,
+     "type": "string"
+    },
+    "date_from": {
+     "description": "The first day of the period, as YYYY-MM-DD in UTC. Send it with date_to.",
+     "format": "date",
+     "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+     "type": "string"
+    },
+    "date_to": {
+     "description": "The last day of the period, as YYYY-MM-DD in UTC, on or after date_from. Send it with date_from.",
+     "format": "date",
+     "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+     "type": "string"
+    },
+    "days": {
+     "description": "The period as the last 1 to 365 days in UTC, up to and including today, in place of date_from and date_to.",
+     "maximum": 365,
+     "minimum": 1,
+     "type": "integer"
+    },
+    "filters": {
+     "description": "The filters of the Filter menu of Analytics, 10 or fewer, in the form that list_analytics_segments gives. The numbers count only the events that match every filter. Leave it out to count all events.",
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "parameter": {
+        "description": "What the filter looks at, such as country, device_type, utm_source, pathname, event_property:<key> or feature_flag:<key>.",
+        "type": "string"
+       },
+       "type": {
+        "description": "The comparison.",
+        "enum": [
+         "equals",
+         "not_equals",
+         "contains",
+         "not_contains",
+         "starts_with",
+         "ends_with",
+         "regex",
+         "not_regex",
+         "is_null",
+         "is_not_null",
+         "greater_than",
+         "less_than",
+         "greater_than_or_equal",
+         "less_than_or_equal"
+        ],
+        "type": "string"
+       },
+       "value": {
+        "description": "The values of the comparison, 10 or fewer. is_null and is_not_null take none. regex and not_regex take one pattern. The greater_than and less_than comparisons take one number, for lat or lon only.",
+        "items": {
+         "type": [
+          "string",
+          "number"
+         ]
+        },
+        "type": "array"
+       }
+      },
+      "required": [
+       "parameter",
+       "type",
+       "value"
+      ],
+      "type": "object"
+     },
+     "maxItems": 10,
+     "type": "array"
+    },
+    "limit": {
+     "description": "The most rows that Runner reads, 1 to 500. Leave it out for the default of the view.",
+     "maximum": 500,
+     "minimum": 1,
+     "type": "integer"
+    },
+    "product_id": {
+     "description": "For view product-pairs only: the product_id of a product, to list the products that orders bought together with it. Leave it out for all products.",
+     "maxLength": 256,
+     "minLength": 1,
+     "type": "string"
+    },
+    "product_ids": {
+     "description": "For view product-trend only: the product_id of 1 to 50 products, whose sales to give per day. Leave it out for all products.",
+     "items": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[^,]+$",
+      "type": "string"
+     },
+     "maxItems": 50,
+     "minItems": 1,
+     "type": "array"
+    },
+    "store_id": {
+     "description": "A store_id from list_stores.",
+     "minLength": 1,
+     "type": "string"
+    },
+    "time_zone": {
+     "description": "For view buying-hours only: the IANA time zone of the weekdays and hours, such as Europe/Paris. Leave it out for UTC.",
+     "maxLength": 64,
+     "minLength": 1,
+     "type": "string"
+    },
+    "view": {
+     "description": "Which view of the Analytics page to read. Every view gives totals, never the rows of one shopper. overview: visitors, sessions, pageviews, bounce rate and session time. trend: the same per day. pages and landing-pages: the pages and the first pages of sessions. attribution: sessions, conversions and revenue by visit source. order-attribution: orders and revenue by first and last visit source. commerce-trend: orders and revenue per day and currency. buying-hours: orders per weekday and hour. cart-creation: carts per day. refunds: refunds per currency. repeat-purchase: the share of buyers who order again. time-to-purchase: the days and visits before a first order. product-sales: revenue per product. product-trend: sales of some products per day. product-pairs: products bought together. top-product-per-day: the best product of each day. event-names: the events that the store tracks. flag-exposures: visitors per feature flag. usage: the events that Runner counted, by source. web-vitals: page speed scores. For order-attribution and time-to-purchase, the period chooses the orders, and the visits before an order can be older than the period.",
+     "enum": [
+      "overview",
+      "trend",
+      "pages",
+      "landing-pages",
+      "attribution",
+      "order-attribution",
+      "commerce-trend",
+      "buying-hours",
+      "cart-creation",
+      "refunds",
+      "repeat-purchase",
+      "time-to-purchase",
+      "product-sales",
+      "product-trend",
+      "product-pairs",
+      "top-product-per-day",
+      "event-names",
+      "flag-exposures",
+      "usage",
+      "web-vitals"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "store_id",
+    "view"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "name": "get_product_analytics",
+  "description": "Read the product analytics of the store for a period, as Analytics → Products shows them. view products lists each catalog product and each product with activity in the period. view collections lists each collection with the totals of its products. view variants lists the variants of one product, with price and stock: send its product_id. As on the page, Runner does not count bot visits. metrics has views, orders, revenue_usd, add_to_cart and purchase. add_to_cart and purchase give viewers, the known visitors who viewed the product; converted_visitors, those of them who added it to the cart or bought it; and identity_coverage. identity_coverage is complete, partial (the counts cover only the known visitors) or unavailable. catalog_status is current, historical (not in the catalog now) or unknown (Runner could not read the catalog). inventory.status is tracked (with quantity), unmanaged or unavailable. For view variants, unassigned has the activity that Runner could not give to one variant. For the other views, summary has viewed_products, unviewed_products and total_products of the catalog, average_add_to_cart, top_converting_product (the best purchase rate, when its status is available) and revenue_per_view_usd. Fields that end in _usd are in US dollars. null means that Runner could not count the value. status is complete, or partial with issues that give the source and the reason of each gap. status is limit-exceeded when the report has more than 500 products: then the answer has no rows and no summary, and observed_product_count counts the products. Only a workspace whose plan has storefront data can read it. A long list comes in parts: pass next_cursor as cursor for the next part. next_cursor is null after the last part. A row larger than one answer comes as JSON text: row_part holds one piece of it, and done is true on its last piece. Join the json of its pieces in order and parse the result as the next row of products, collections or variants.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "cursor": {
+     "description": "The next_cursor of an earlier get_product_analytics call with the same input. Leave it out for the first part.",
+     "maxLength": 256,
+     "minLength": 1,
+     "type": "string"
+    },
+    "date_from": {
+     "description": "The first day of the period, as YYYY-MM-DD in UTC.",
+     "format": "date",
+     "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+     "type": "string"
+    },
+    "date_to": {
+     "description": "The last day of the period, as YYYY-MM-DD in UTC, on or after date_from.",
+     "format": "date",
+     "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+     "type": "string"
+    },
+    "filters": {
+     "description": "The filters of the Filter menu of Analytics, 10 or fewer, in the form that list_analytics_segments gives. The numbers count only the events that match every filter. Leave it out to count all events.",
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "parameter": {
+        "description": "What the filter looks at, such as country, device_type, utm_source, pathname, event_property:<key> or feature_flag:<key>.",
+        "type": "string"
+       },
+       "type": {
+        "description": "The comparison.",
+        "enum": [
+         "equals",
+         "not_equals",
+         "contains",
+         "not_contains",
+         "starts_with",
+         "ends_with",
+         "regex",
+         "not_regex",
+         "is_null",
+         "is_not_null",
+         "greater_than",
+         "less_than",
+         "greater_than_or_equal",
+         "less_than_or_equal"
+        ],
+        "type": "string"
+       },
+       "value": {
+        "description": "The values of the comparison, 10 or fewer. is_null and is_not_null take none. regex and not_regex take one pattern. The greater_than and less_than comparisons take one number, for lat or lon only.",
+        "items": {
+         "type": [
+          "string",
+          "number"
+         ]
+        },
+        "type": "array"
+       }
+      },
+      "required": [
+       "parameter",
+       "type",
+       "value"
+      ],
+      "type": "object"
+     },
+     "maxItems": 10,
+     "type": "array"
+    },
+    "product_id": {
+     "description": "For view variants only: the product_id of a product row of view products, whose variants to read. Leave it out for the other views.",
+     "minLength": 1,
+     "type": "string"
+    },
+    "store_id": {
+     "description": "A store_id from list_stores.",
+     "minLength": 1,
+     "type": "string"
+    },
+    "view": {
+     "description": "What to list: products, the products of the store; collections, its collections; or variants, the variants of one product.",
+     "enum": [
+      "products",
+      "collections",
+      "variants"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "date_from",
+    "date_to",
+    "store_id",
+    "view"
+   ],
+   "type": "object"
+  }
+ }
+]

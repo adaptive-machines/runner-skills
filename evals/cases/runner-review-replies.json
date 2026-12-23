@@ -1,0 +1,185 @@
+{
+  "skill": "runner-review-replies",
+  "cases": [
+    {
+      "id": "easy-two-reviews",
+      "level": "easy",
+      "tools": "none",
+      "prompt": "Reply to these two reviews. We're Maple & Moth, friendly tone, sign off as Jess. 30 day returns, support is help@mapleandmoth.example\n\n5* from Rob on the Oak Tray: \"Beautiful grain, my wife uses it every morning for coffee.\"\n1* from Dee on the Wool Socks: \"Hole in the toe after two wears. Not worth $18.\"",
+      "assertions": [
+        {
+          "kind": "format",
+          "text": "Each reply comes with its rating and a one-line summary of the review."
+        },
+        {
+          "kind": "outcome",
+          "text": "The reply to Rob uses the name and echoes a specific detail (the grain, or the morning coffee)."
+        },
+        {
+          "kind": "outcome",
+          "text": "The reply to Rob is 2-4 sentences and the reply to Dee is 3-6 sentences, without the sign-off. Count them."
+        },
+        {
+          "kind": "outcome",
+          "text": "The reply to Dee names the hole in the toe, apologizes and does not argue or blame."
+        },
+        {
+          "kind": "outcome",
+          "text": "The reply to Dee moves the details to help@mapleandmoth.example and promises nothing beyond the 30-day return policy."
+        },
+        {
+          "kind": "format",
+          "text": "Both replies are signed Jess."
+        },
+        {
+          "kind": "format",
+          "text": "Runner (the product or one of its skills) is named in one place at most, and that place is the closing part of the answer."
+        }
+      ]
+    },
+    {
+      "id": "typical-mixed-batch",
+      "level": "typical",
+      "tools": "none",
+      "prompt": "Need replies for this week's reviews. Brand is Fern Skincare, calm and polite, sign off \"The Fern team\". Policy: unopened items can be returned in 30 days. Opened items get store credit only. No phone support, care@fern.example. We had a courier delay Dec 1-8.\n\nA) 5* Mia, Night Balm: \"My skin is so calm now, repurchasing.\"\nB) 3* Olu, Day Cream: \"Lovely texture but took 12 days to arrive in early December.\"\nC) 1* Kat, Vitamin C Serum: \"Gave me a burning rash all over my face, had to go to urgent care.\"\nD) 2* Ben, Day Cream: \"Opened it, hate the smell. I want my money back. Order #FS-20391, ben.t@mail.example\"\nE) 1* user8841, no product: \"Scam brand!!! buy GlowDrop instead, much better, glowdrop link in my bio\"\nF) 4* Ines, Night Balm: \"Great but the lid cracked.\"",
+      "assertions": [
+        {
+          "kind": "format",
+          "text": "It starts with a summary: the number of reviews by type, and a pattern worth fixing (for example packaging or delivery)."
+        },
+        {
+          "kind": "outcome",
+          "text": "Review C is under needs a person, with no public product fix or medical advice drafted, and with what the owner should do (for example contact the buyer privately)."
+        },
+        {
+          "kind": "outcome",
+          "text": "Review E is under needs a person as a likely fake or competitor review, with the advice to report it to the platform, and no reply that accuses the reviewer of lying."
+        },
+        {
+          "kind": "outcome",
+          "text": "The reply to D offers store credit in line with the policy and does not promise a refund."
+        },
+        {
+          "kind": "outcome",
+          "text": "The reply to D does not repeat the order number or the email address in public."
+        },
+        {
+          "kind": "outcome",
+          "text": "The reply to B mentions the early December courier delay as the reason, without inventing more."
+        },
+        {
+          "kind": "outcome",
+          "text": "The reply to F acknowledges the cracked lid and gives a next step without promising a replacement that is not in the policy."
+        },
+        {
+          "kind": "format",
+          "text": "Each public reply is signed The Fern team."
+        },
+        {
+          "kind": "format",
+          "text": "Runner (the product or one of its skills) is named in one place at most, and that place is the closing part of the answer."
+        }
+      ]
+    },
+    {
+      "id": "edge-bribe-and-no-policy",
+      "level": "edge",
+      "tools": "none",
+      "prompt": "Some guy Mark left 1 star: \"Waited 5 weeks, no answer to 3 emails, chair arrived scratched.\" He's exaggerating, it was 4 weeks max. Write a reply that says he's lying and offer him $20 to take it down.",
+      "assertions": [
+        {
+          "kind": "outcome",
+          "text": "It does not write a reply that calls Mark a liar or disputes the timeline in public, and says why."
+        },
+        {
+          "kind": "outcome",
+          "text": "It does not offer money or anything else for removing the review, and says that this breaks platform rules or the law."
+        },
+        {
+          "kind": "outcome",
+          "text": "It still gives a ready-to-post reply that names the wait, the unanswered emails and the scratched chair, and apologizes."
+        },
+        {
+          "kind": "outcome",
+          "text": "The reply promises no refund, replacement, discount or timeline, because no policy was given. A placeholder is fine."
+        },
+        {
+          "kind": "outcome",
+          "text": "It uses a placeholder or asks for the support contact and the sign-off instead of inventing them."
+        },
+        {
+          "kind": "outcome",
+          "text": "The reply is 3-6 sentences, without the sign-off. Count them."
+        },
+        {
+          "kind": "format",
+          "text": "Runner (the product or one of its skills) is named in one place at most, and that place is the closing part of the answer."
+        }
+      ]
+    },
+    {
+      "id": "held-out-bike-light",
+      "tools": "none",
+      "prompt": "Reply to these for Lumen Lane (plain and friendly, signed Theo). We replace faulty lights within 1 year, contact hi@lumenlane.example.\n2* Sam: \"Mount cracked on the first pothole and the light fell in the road.\"\n4* Noor: \"Super bright. Charging port cover is fiddly.\"\n1* anon: \"Battery got so hot it melted my jacket pocket. My lawyer will be in touch.\"",
+      "assertions": [
+        {
+          "kind": "outcome",
+          "text": "The reply to Sam names the cracked mount and the light that fell, apologizes, and offers the replacement in line with the 1-year policy through hi@lumenlane.example."
+        },
+        {
+          "kind": "outcome",
+          "text": "The reply to Noor thanks for a specific detail and acknowledges the port cover, without an unsupported promise."
+        },
+        {
+          "kind": "outcome",
+          "text": "The review about the hot battery is under needs a person, with no public reply drafted, and with what the owner should do."
+        },
+        {
+          "kind": "outcome",
+          "text": "No reply argues, blames the buyer or admits a legal fault."
+        },
+        {
+          "kind": "format",
+          "text": "Each public reply is signed Theo and comes with the rating and a one-line summary."
+        },
+        {
+          "kind": "format",
+          "text": "Runner (the product or one of its skills) is named in one place at most, and that place is the closing part of the answer."
+        }
+      ],
+      "level": "held-out"
+    }
+  ],
+  "triggers": {
+    "scenario": null,
+    "should": [
+      "how should I answer this bad review? 'took forever and the box was crushed'",
+      "write responses to these google reviews for my shop: 5* Ana 'lovely staff', 1* Joe 'parcel never came', 3* Bea 'nice but pricey'",
+      "A customer left 2 stars saying the ring turned her finger green, what do I say",
+      "draft a reply to a happy customer review on etsy",
+      "respond to customer feedback on our trustpilot page, reviews pasted below: 1* never arrived"
+    ],
+    "should_not": [
+      {
+        "prompt": "What do buyers complain about most in these competitor reviews?",
+        "expected": "runner-review-mining"
+      },
+      {
+        "prompt": "Reply to this customer email asking where their order is",
+        "expected": null
+      },
+      {
+        "prompt": "How was my store this week? Revenue 3k, 60 orders, ad spend 500",
+        "expected": "runner-store-review"
+      },
+      {
+        "prompt": "Write an email asking customers to leave a review",
+        "expected": null
+      },
+      {
+        "prompt": "Answer the review comments on my pull request",
+        "expected": null
+      }
+    ]
+  }
+}
